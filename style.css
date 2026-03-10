@@ -1,0 +1,269 @@
+:root {
+    --bg-dark: #080a0c;        /* Pitch Black-Blue */
+    --card-bg: #11151a;        /* Charcoal Navy */
+    --accent-blue: #1e3a5a;    /* Deep Sea Blue */
+    --bright-blue: #a3d5ff;    /* Glowing Sky Blue */
+    --cream: #f7f3e9;          /* Bone Cream */
+    --border-stroke: #1d252e;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--cream);
+    margin: 0;
+    
+  }
+
+nav {
+    background: #000;
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--accent-blue);
+    position: sticky; /* Keeps nav at the top while scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: var(--cream);
+    margin: 0 25px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+    color: var(--bright-blue);
+}
+
+.container {
+    padding: 60px 20px;
+    max-width: 1600px; /* Wider for the puzzle effect */
+    margin: auto;
+}
+
+/* The Puzzle Grid */
+.gallery {
+    display: grid;
+    /* Creates 4 flexible columns */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-auto-rows: 200px; /* Base row height */
+    grid-auto-flow: dense; /* Fills in gaps automatically */
+    gap: 20px;
+}
+
+.image-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-stroke);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s ease;
+}
+
+/* Puzzle Piece Sizes */
+.wide { grid-column: span 2; }
+.tall { grid-row: span 2; }
+.big  { grid-column: span 2; grid-row: span 2; }
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8) brightness(0.9);
+    transition: 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.image-card:hover {
+    border-color: var(--bright-blue);
+    z-index: 10;
+}
+
+.image-card:hover img {
+    filter: saturate(1.1) brightness(1.1);
+    transform: scale(1.08);
+}
+
+/* Title Overlay for the "Puzzle" look */
+.image-card p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    margin: 0;
+    padding: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--cream);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.image-card:hover p {
+    opacity: 1;
+}
+
+  /* Home Page Hero & Slideshow Container */
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 90vh; /* Takes up most of the screen */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-hero {
+    position: relative;
+    z-index: 10; /* Keeps text above images */
+    text-align: center;
+    pointer-events: none; /* Allows clicks to pass through if needed */
+}
+
+.home-hero h1 {
+    font-size: clamp(4rem, 18vw, 12rem);
+    font-weight: 100; /* Super thin */
+    line-height: 0.85;
+    margin: 0;
+    text-transform: uppercase;
+    color: var(--cream);
+    letter-spacing: -4px;
+    text-shadow: 0 0 30px rgba(0,0,0,0.5); /* Makes thin text readable over images */
+}
+
+.home-hero p {
+    font-size: 1rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--bright-blue);
+    margin-top: 20px;
+}
+
+/* Slideshow Mechanism */
+.slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    filter: brightness(40%); /* Dims images so cream text pops */
+    animation: slideSequence 16s infinite; /* 4 images x 4 seconds each */
+}
+
+/* Staggering the start times for each slide */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 4s; }
+.slide:nth-child(3) { animation-delay: 8s; }
+.slide:nth-child(4) { animation-delay: 12s; }
+
+/* The Cross-Fade Animation */
+@keyframes slideSequence {
+    0% { opacity: 0; transform: scale(1.1); }
+    10% { opacity: 1; } /* Fade in */
+    25% { opacity: 1; } /* Stay visible */
+    35% { opacity: 0; transform: scale(1); } /* Fade out and slight zoom out */
+    100% { opacity: 0; }
+}
+
+/* Import a professional cursive font */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+:root {
+    --bg-dark: #080a0c;
+    --navy-accent: #1a2a3a; /* The Navy color for the logo */
+    --cream: #f7f3e9;
+}
+
+/* The Studio Corner Logo */
+.studio-logo {
+    position: fixed; /* Stays in the corner even when scrolling */
+    top: 25px;
+    left: 25px;
+    z-index: 2000; /* Above everything else */
+    line-height: 1;
+    pointer-events: none; /* User can click through it to links behind if needed */
+}
+
+.studio-logo span {
+    display: block;
+    font-family: 'Great Vibes', cursive; /* The cursive font */
+    font-size: 0.8rem;
+    color: var(--cream);
+    text-shadow: 2px 2px 0px var(--navy-accent); /* Adding the Navy color as a subtle depth */
+    letter-spacing: 1px;
+}
+
+/* Adjusting Nav for the logo */
+nav {
+    /* Since the logo is in the top left, we move the nav links 
+       slightly or keep them centered to avoid overlap */
+    padding-left: 150px; 
+}
+* Update these specific values in your style.css */
+/* --- UPDATED DESIGN GRID (TIGHTER) --- */
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    /* Reduced gaps: 30px vertical, 20px horizontal */
+    gap: 30px 20px; 
+    margin-top: 20px;
+}
+
+.design-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg); /* Ensuring the Navy/Black background stays flush */
+    padding: 0; /* Removing internal padding so the image hits the edges */
+    transition: 0.5s ease;
+}
+
+.image-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    overflow: hidden;
+    /* This thin border defines the rectangle without adding 'dead' space */
+    border: 1px solid var(--border-stroke);
+}
+
+.card-info {
+    margin-top: 10px; /* Reduced from 15px */
+    padding: 0 5px;   /* Slight side padding for the text */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.8;
+}
+
+.card-info .index {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--bright-blue); /* Using the blue for the numbers */
+}
+
+.card-info .title {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.65rem;
+    color: var(--cream);
+}
